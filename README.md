@@ -69,7 +69,7 @@ and run its fetcher (`tools/eurostat.py`, `tools/wikidata_poi.py`, `tools/quakes
 
 ## Licences
 
-The code is [MIT](LICENSE). The data is not ours to license and keeps the terms of its sources, listed one by one in `site/data/sources.json`:
+The code is [MIT](LICENSE). **The data in `site/data/` is not covered by it**: it is not ours to license and keeps the terms of its sources, listed one by one in `site/data/sources.json`:
 mostly CC BY 4.0 and CC0. Three need care when you reuse them:
 
 - Boundaries: © EuroGeographics (GISCO), free for **non-commercial** use with attribution. WorldClim is also for non-commercial use.
