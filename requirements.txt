@@ -1,0 +1,7 @@
+numpy>=2.0
+scipy>=1.13
+Pillow>=11
+pyshp>=3.1
+requests>=2.32
+tifffile>=2024.8
+imagecodecs>=2024.12

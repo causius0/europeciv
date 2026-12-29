@@ -1,0 +1,124 @@
+{
+ "cover": [
+  {
+   "id": 0,
+   "key": "none",
+   "name": "None",
+   "rule": "Sea, lake or land outside Italy, France and Spain."
+  },
+  {
+   "id": 1,
+   "key": "forest_deciduous",
+   "name": "Broadleaf woods",
+   "color": "#4f7a35",
+   "rule": "Hills and mid slopes with enough rain: oak, chestnut and beech."
+  },
+  {
+   "id": 2,
+   "key": "forest_conifer",
+   "name": "Conifer forest",
+   "color": "#2f5a3a",
+   "rule": "High slopes (1,300 to 2,300 m), wet mountain flanks, and the planted pine forest of the Landes."
+  },
+  {
+   "id": 3,
+   "key": "forest_mixed",
+   "name": "Montane woods",
+   "color": "#43703f",
+   "rule": "Wet mid mountains: beech with fir, as in the Jura, Massif Central and Alps."
+  },
+  {
+   "id": 4,
+   "key": "scrub",
+   "name": "Maquis & dry hills",
+   "color": "#c9b07a",
+   "rule": "Dry hills and Mediterranean shores: maquis, garrigue, olive groves, holm-oak dehesa."
+  },
+  {
+   "id": 6,
+   "key": "pasture",
+   "name": "Pasture",
+   "color": "#8fb04e",
+   "rule": "Rainy lowlands and hills: the bocage of Normandie and Bretagne, Galicia, the Apennine foothills."
+  },
+  {
+   "id": 7,
+   "key": "cropland",
+   "name": "Farmland",
+   "color": "#c2b84e",
+   "rule": "Lowlands and dry plateaux: Po plain, Beauce, Aquitaine, Meseta, Guadalquivir."
+  },
+  {
+   "id": 8,
+   "key": "wetland",
+   "name": "Wetland",
+   "color": "#4f8a6e",
+   "rule": "Sea-level coastal marsh: Po delta, Venetian lagoon, Camargue, Doñana."
+  },
+  {
+   "id": 9,
+   "key": "urban",
+   "name": "Urban",
+   "color": "#8a8378",
+   "rule": "Inside a Natural Earth urban area."
+  },
+  {
+   "id": 10,
+   "key": "barren",
+   "name": "Bare rock",
+   "color": "#bfae95",
+   "rule": "Mean elevation above 2,300 m."
+  },
+  {
+   "id": 11,
+   "key": "ice",
+   "name": "Ice & snow",
+   "color": "#e8eef2",
+   "rule": "Mean elevation above 2,300 m with peaks above 3,300 m."
+  }
+ ],
+ "relief": [
+  {
+   "id": 0,
+   "name": "Flat",
+   "rule": "Elevation standard deviation inside the hex under 85 m."
+  },
+  {
+   "id": 1,
+   "name": "Hills",
+   "rule": "Elevation standard deviation ≥ 85 m."
+  },
+  {
+   "id": 2,
+   "name": "Mountains",
+   "rule": "Elevation standard deviation ≥ 260 m, or mean elevation ≥ 1,500 m."
+  },
+  {
+   "id": 3,
+   "name": "Peaks",
+   "rule": "Maximum elevation ≥ 2,400 m (alpine)."
+  }
+ ],
+ "water": [
+  {
+   "id": 0,
+   "name": "Land",
+   "rule": "Land of Italy, France or Spain."
+  },
+  {
+   "id": 1,
+   "name": "Ocean",
+   "rule": "Open sea."
+  },
+  {
+   "id": 2,
+   "name": "Coast",
+   "rule": "Sea hex beside a land hex."
+  },
+  {
+   "id": 3,
+   "name": "Lake",
+   "rule": "Natural Earth lake."
+  }
+ ]
+}

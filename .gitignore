@@ -1,0 +1,12 @@
+# downloads (0.8 GB) and intermediates, both recreated by tools/build_all.sh
+raw/
+build/
+inputs.tar.gz
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+# iCloud and Finder conflict copies
+* 2
+* 2.*
+* 3.*

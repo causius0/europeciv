@@ -1,0 +1,12 @@
+{
+  "name": "europeciv",
+  "private": true,
+  "description": "Italy, France and Spain as a strategy-game map, from public data",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8123 --directory site",
+    "test": "node tests/browser.mjs"
+  },
+  "devDependencies": { "playwright": "^1.50.0" }
+}

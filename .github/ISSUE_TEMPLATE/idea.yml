@@ -1,0 +1,11 @@
+name: Idea
+description: A new lens, landmark type, country or feature
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes: { label: The idea }
+    validations: { required: true }
+  - type: input
+    id: data
+    attributes: { label: "For data: the public source", description: "One source covering all countries is strongly preferred over national ones." }

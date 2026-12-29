@@ -1,0 +1,15 @@
+name: Something on the map is wrong
+description: A number, a place, a border or a story that does not match reality
+labels: [data]
+body:
+  - type: input
+    id: where
+    attributes: { label: Where, description: "City, region, lens or landmark. A link such as causio.si/europeciv?city=Sevilla is ideal." }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: What it shows, and what it should show }
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes: { label: Source for the right value, description: "A public link. Without one we cannot change a number." }

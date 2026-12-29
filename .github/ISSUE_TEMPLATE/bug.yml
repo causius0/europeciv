@@ -1,0 +1,11 @@
+name: The map does not work properly
+description: Display, speed, clicking, hovering, search
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: "What you did, what happened, what you expected" }
+    validations: { required: true }
+  - type: input
+    id: browser
+    attributes: { label: "Browser, device and window size" }

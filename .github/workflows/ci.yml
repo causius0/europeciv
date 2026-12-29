@@ -1,0 +1,43 @@
+# Checks every pull request; on main, publishes site/ to GitHub Pages once they pass.
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: pip install -r requirements.txt
+      - run: python -m compileall -q tools
+      - run: python tools/audit.py --published
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+  publish:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions: { pages: write, id-token: write, contents: read }
+    concurrency: { group: pages, cancel-in-progress: true }
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v4
+      # the website serves the same files at /europeciv without a trailing slash, so relative addresses need a base
+      - run: sed -i 's|<meta charset="utf-8">|&\n  <base href="/europeciv/">|' site/index.html && grep -q '<base href' site/index.html
+      # every publication gets its own version, so browsers never mix old and new files
+      - run: |
+          v=$(git rev-parse --short=10 HEAD)
+          sed -i -E "s/\?v=[0-9]+/?v=$v/g" site/index.html
+          sed -i -E "s/DATA_V = \"[0-9]+\"/DATA_V = \"$v\"/" site/js/main.js
+          grep -q "main.js?v=$v" site/index.html && grep -q "DATA_V = \"$v\"" site/js/main.js
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - id: d
+        uses: actions/deploy-pages@v4
