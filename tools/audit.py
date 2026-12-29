@@ -123,6 +123,13 @@ for lid, f in (("gdp_pc", "gdp_pc"), ("unemployment", "unemployment"), ("life_ex
         a, b = np.average(L[lid][m], weights=w[m]), sum(c[f] * c["population"] for c in by[iso]) / sum(c["population"] for c in by[iso])
         check(abs(a / b - 1) < .005, f"{lid} {iso}: hexes average to the cities' rate, weighted by people", f"{a:,.2f} / {b:,.2f}")
 
+check(all(len(set(l["values"])) > 5 and sum(v is None for v in l["values"]) < .1 * len(l["values"]) for l in lenses["lenses"]), "no lens is flat or more than a tenth empty")
+check(max(L["biodiversity"]) < 1e5, "biodiversity is per km2, not a national total")
+check(len({c["gdp_pc"] for c in cities}) > .9 * len(cities), "GDP per person is provincial, not a regional average")
+pax = {i: sum(c["air_pax"] or 0 for c in by[i]) for i in WANT}
+check(all(5e7 < v < 5e8 for v in pax.values()), "air passengers are counted in people, not thousands", {i: f"{v / 1e6:.0f} M" for i, v in pax.items()})
+check(all((w == 0) == (o >= 0) and (w == 4) == (o == -3) for w, o in zip(world["water"], world["owner"])), "only the three countries' hexes are marked as our land")
+
 print("== places")
 lon, lat = np.array(res["lon"]) / 1e4, np.array(res["lat"]) / 1e4
 prov, cell = unrle(res["p"]), unrle(res["cell"])
@@ -176,6 +183,8 @@ check(all(v.get("summary") and v.get("url") for v in lm["landmarks"].values()), 
 check(core["partial"] and not res["partial"] and set(core["name"]) <= set(res["name"]), "core file is a subset", len(core["name"]))
 val = {res["value"][k]: res["value"][k + 1] for k in range(0, len(res["value"]), 2)}
 CAP = {"stadium": 110, "university": 300, "nuclear": 6000, "hydro": 3000, "wind": 2000, "airport": 80, "lighthouse": 220, "mountain": 4810, "hospital": 6000, "power": 6000, "volcano": 3500}
+volc = {n for n, t, i in zip(res["name"], typ, piso) if t == "volcano" and i == "IT"}
+check({"Etna", "Vesuvio", "Stromboli", "Vulcano"} <= volc, "Italy's volcanoes", len(volc))
 big = [(res["name"][i], v) for i, v in val.items() if v > CAP.get(typ[i], 1e9)]
 check(not big, "sizes are plausible", big[:6] or "")
 check(not [n for n in res["name"] if re.search(r"<[a-z/]|^Q\d+$", n)], "no markup or bare ids in names")
@@ -188,7 +197,10 @@ if FULL:
     check(not far, f"{len(world['lakes'])} lakes, none wholly abroad", far or "")
 src, idx = load("sources"), load("sources-index")
 ids = [s["id"] for s in src]
-check(len(ids) == len(set(ids)) == idx["count"] and len(ids) >= 202, f"{len(ids)} datasets, unique")
+check(len(ids) == len(set(ids)) == idx["count"], f"{len(ids)} datasets, unique")
+check(all(s["files"] and all(f["url"].startswith("https://") and f["sha256"] for f in s["files"]) for s in src), "every file has an address and a checksum")
+files = Counter(f["file"] for s in src for f in s["files"] if not f["file"].startswith("build/"))
+check(max(files.values()) == 1, "no file is listed under two datasets")
 check(not [s["id"] for s in src if not all(s.get(k) for k in ("title", "publisher", "license"))], "every dataset has title, publisher and licence")
 check(not {l["source"] for l in lenses["lenses"]} - set(ids) and not {t["source"] for t in res["types"]} - set(ids), "every lens and category names a listed dataset",
       {l["source"] for l in lenses["lenses"]} - set(ids) or "")

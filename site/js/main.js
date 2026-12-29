@@ -172,7 +172,7 @@ class App {
     // a port only counts when it sits on (or beside) water: kills river/inland "ports"
     const w = world();
     const cols = w.grid.cols, rows = w.grid.rows;
-    const isWater = i => i >= 0 && i < cols * rows && w.water[i] !== 0;
+    const isWater = i => i >= 0 && i < cols * rows && (w.water[i] === 1 || w.water[i] === 2); // 0 our land, 4 a neighbour's
     const nearWater = i => {
       const row = Math.floor(i / cols), col = i % cols;
       for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {

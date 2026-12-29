@@ -338,7 +338,7 @@ def main():
         cown[empty] = -1
     assert not len(empty)
     print("capital -> 25 km hex: moved more than one hex:", [(provs[i]["name"], round(cdist[i])) for i in np.nonzero(cdist > 30)[0]])
-    water = np.where(cown >= 0, 0, np.where(fgn > lakes_sea, 0, 1))
+    water = np.where(cown >= 0, 0, np.where(fgn > lakes_sea, 4, 1))     # 0 our land, 1 sea, 2 coastal water, 4 a neighbour's land
     cell_owner = np.where(cown >= 0, cown, np.where(fgn > lakes_sea, -3, -1))
     for c in np.nonzero(water == 1)[0]:
         if any(cown[n] >= 0 for n in cfg.neighbours(c)):

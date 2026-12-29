@@ -2,7 +2,7 @@
 """Rasters on the unified map -> build/raster.npz (0.5 km elevation) + build/raster_hex.json (per 25 km hex)
 
   elevation  AWS Terrain Tiles (Terrarium, z8), resampled to the 0.5 km raster of tools/geometry.py; sea depths kept
-  built, pop JRC GHSL R2023A, 100 m, 2020 epoch. The JRC FTP is down: only the needed windows of the global cloud-optimised
+  built      JRC GHSL R2023A, 100 m, 2020 epoch. The JRC FTP is down: only the needed windows of the global cloud-optimised
              GeoTIFFs are read from the AWS Open Data mirror with HTTP range requests, cached per country
 A pixel counts for the hex of the province it lies in, so built-up land never leaks over a border.
 
@@ -375,7 +375,7 @@ def elevation(px):
 def ghsl(iso, kind):
     """-> x km, y km, value of every 500 m block in the country's window"""
     w = fetch_ghsl_cog_window(GHSL.format(kind.lower().replace("_", "-"), kind), country_moll_bbox(COUNTRIES[iso]["bbox"]),
-                              os.path.join(SHARED, "jrc_ghsl", f"{'built' if 'BUILT' in kind else 'pop'}_{iso.lower()}.npz"), f"{kind}:{iso}")
+                              os.path.join(SHARED, "jrc_ghsl", f"built_{iso.lower()}.npz"), f"{kind}:{iso}")
     a = w["arr"].astype(np.float32)
     a[(a < 0) | (a == (w["nodata"] if w["nodata"] is not None else -1)) | (a > 1e6)] = 0
     k = 5
@@ -413,10 +413,10 @@ def main():
     sd = np.sqrt(np.maximum(np.bincount(c, e * e, M) / np.maximum(n, 1) - m * m, 0))
     mx = np.zeros(M)
     np.maximum.at(mx, c, e)
-    built, pop = np.zeros(M), np.zeros(M)
+    built = np.zeros(M)
     totals = {}
     for i, iso in enumerate(ORDER):
-        for kind, acc in (("BUILT_S", built), ("POP", pop)):
+        for kind, acc in (("BUILT_S", built),):
             x, y, v = ghsl(iso, kind)
             inside = (x >= 0) & (y >= 0) & (x < w * px) & (y < h * px) & (v > 0)
             x, y, v = x[inside], y[inside], v[inside].astype(np.float64)
@@ -433,7 +433,7 @@ def main():
     print({f"{a} {b}": f"{v:,.0f}" for (a, b), v in totals.items()})
     area = n * px * px
     jdump({str(k): {"elev": round(float(m[k]), 1), "emax": round(float(mx[k])), "sd": round(float(sd[k]), 1), "land_km2": round(float(area[k]), 1),
-                    "built_pct": round(min(100.0, float(built[k]) / 1e4 / max(area[k], 1)), 3), "ghs_pop": round(float(pop[k]))}
+                    "built_pct": round(min(100.0, float(built[k]) / 1e4 / max(area[k], 1)), 3)}
            for k in np.nonzero(n)[0]}, os.path.join(BUILD, "raster_hex.json"))
 
 

@@ -9,7 +9,7 @@ import glob, hashlib, os, tarfile
 from cfg import RAW
 
 PARTS = ["capitals_cache.json", "capitals_cache2.json", "wiki_cache/*.json", "??/eurostat_*/slice.csv*", "??/wd2/*.json", "??/emsc_quakes/*.txt*",
-         "it/ingv_quakes/*", "it/istat_demo/**", "it/istat_limits_2024/**", "it/istat_str/**", "it/site_snapshot/*.json"]
+         "it/ingv_quakes/*", "it/istat_demo/**", "it/istat_limits_2024/**", "it/istat_str/**", "it/osm/*", "shared/eurostat/*", "it/site_snapshot/*.json"]
 files = sorted({f for p in PARTS for f in glob.glob(os.path.join(RAW, p), recursive=True) if os.path.isfile(f)})
 
 

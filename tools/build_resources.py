@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Landmarks and infrastructure of the three countries -> build/resources.json + build/heritage.json
 
-  Italy   the published Italian register (Wikidata + OpenStreetMap museums + UNESCO, raw/it/site_snapshot) with values, ranks and
-          missing places added from the same Wikidata queries used for France and Spain
+  Italy   the published Italian register (Wikidata + UNESCO, raw/it/site_snapshot) with values, ranks and missing places added from
+          the same Wikidata queries used for France and Spain; museums that Wikidata lacks come from OpenStreetMap (raw/it/osm)
   France, Spain   tools/wikidata_poi.py, UNESCO components from the official list (whc001)
 
 Every place is checked against the 0.5 km country raster: it must stand on its own country's land, or in the sea nearest to that
@@ -145,6 +145,8 @@ def main():
     wd_it = {t: jload(os.path.join(RAW, "it", "wd2", t + ".json")) for t in CATS}
     by_name = {(t, norm(x["n"])): x for t in CATS for x in wd_it[t]}
     for r in snap["items"]:
+        if r["type"] == "museum":
+            continue                                       # Wikidata, then OpenStreetMap, below
         x = by_name.get((r["type"], norm(r["name"])))
         near = x and abs(x["lon"] - r["lon"]) < .3 and abs(x["lat"] - r["lat"]) < .3
         add("IT", r["type"], re.sub(r"<[^>]+>", "", r["name"]).strip(), r["lon"], r["lat"], value=(x.get("v") if near else None) or r.get("value"),
@@ -159,6 +161,18 @@ def main():
             if (t, norm(x["n"])) not in have and add("IT", t, x["n"], x["lon"], x["lat"], value=x.get("v"), sl=x["sl"], q=x["q"]):
                 extra[t] += 1
     print("Italy: added from Wikidata", dict(extra))
+    known, spots = {x["q"] for x in wd_it["museum"]}, defaultdict(list)
+    for x in wd_it["museum"]:
+        spots[norm(x["n"])].append((x["lon"], x["lat"]))
+    n = 0
+    for e in jload(os.path.join(RAW, "it", "osm", "museums.json"))["elements"]:
+        name, at = re.sub(r"<[^>]+>", "", e["tags"]["name"]).strip(), e.get("center", e)
+        near = spots[norm(name)]
+        if e["tags"].get("wikidata") in known or any(abs(a - at["lon"]) < .02 and abs(b - at["lat"]) < .02 for a, b in near):
+            continue                                       # on Wikidata, or mapped twice (a point and its building)
+        near.append((at["lon"], at["lat"]))
+        n += add("IT", "museum", name, at["lon"], at["lat"])
+    print("Italy: museums from OpenStreetMap", n)
     # France, Spain
     for iso in ("FR", "ES"):
         for t in CATS:

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Rebuild site/data. The first run downloads about 0.6 GB into raw/; later runs take half a minute. Delete a file in raw/ to fetch it again.
+# Rebuild site/data. The first run downloads about 0.4 GB into raw/; later runs take half a minute. Delete a file in raw/ to fetch it again.
 set -e
 cd "$(dirname "$0")/.."
 PY=${PYTHON:-python3}

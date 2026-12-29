@@ -1,7 +1,7 @@
 # EuropeCiv: Italy, France and Spain as a strategy game
 
 The real Italy, France and Spain on one 4X strategy map: one projection, one hex lattice, 255 cities with Civ yields, 25 lenses on a
-single colour scale, 168,000 landmarks, all from public data.
+single colour scale, 167,000 landmarks, all from public data.
 
 Inspired by (and aesthetically modelled on) Andrej Karpathy's [usaciv](https://karpathy.ai/usaciv/).
 
@@ -45,7 +45,7 @@ One pan-European baseline for the three countries, with no national scraper for 
 | JRC GHSL (AWS mirror), AWS Terrain, Natural Earth | built-up land, relief, rivers, lakes, towns |
 | WorldClim v2.1 | temperature and rain, 1970–2000 |
 | EMSC (France, Spain), INGV (Italy) | earthquakes, M ≥ 2.5 since 2005 |
-| Wikidata, UNESCO, Wikipedia, Commons, GBIF | landmarks, wonders, stories, attention, photos, biodiversity |
+| Wikidata, UNESCO, Wikipedia, Commons, GBIF; OpenStreetMap (Italian museums) | landmarks, wonders, stories, attention, photos, biodiversity |
 
 `tools/adapters/it_istat.py` is the only national adapter: for Italy it replaces the baseline with ISTAT's comune-level residents, ages,
 foreigners, births and deaths, and its provincial life tables. The full manifest, with licences and SHA-256, is `site/data/sources.json`.
@@ -62,10 +62,10 @@ pip install -r requirements.txt
 tools/build_all.sh
 ```
 
-The first run downloads about 0.6 GB into `raw/`: a [release archive](../../releases) with the Eurostat, ISTAT, INGV, EMSC, Wikidata and Wikipedia
+The first run downloads about 0.4 GB into `raw/`: a [release archive](../../releases) with the Eurostat, ISTAT, INGV, EMSC, Wikidata and Wikipedia
 answers used for the published map, and the rest from its publishers. Later runs take half a minute. It ends with `tools/audit.py`, which
 checks the published files against Eurostat totals, GISCO outlines and the capital-hex rules. To refresh one source, delete its files in `raw/`
-and run its fetcher (`tools/eurostat.py`, `tools/wikidata_poi.py`, `tools/quakes.py`, `tools/raster.py`).
+and build again; Eurostat and Wikidata have their own fetchers (`tools/eurostat.py IT`, `tools/wikidata_poi.py IT`, likewise `FR` and `ES`).
 
 ## Licences
 

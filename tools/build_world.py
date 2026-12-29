@@ -124,7 +124,7 @@ def main():
     rd_p, rd_e = slices("rd_p_persreg", unit="FTE"), slices("rd_e_gerdreg", unit="MIO_EUR")
     rse = slices("tgs00043")
     ter = [slices("educ_uoe_enra11", isced11=k) for k in ("ED5", "ED6", "ED7", "ED8")]
-    cars, web, air = slices("tran_r_vehst", vehicle="CAR"), slices("tgs00050"), slices("tgs00077")
+    cars, web, air = slices("tran_r_vehst", vehicle="CAR"), slices("tgs00050"), slices("tgs00077", unit="THS_PAS")
     att = jload(os.path.join(BUILD, "attention.json"))
 
     def students2(c):
@@ -183,7 +183,7 @@ def main():
             "students": round(st * share[i]) if st else None, "students_pc": round(st / n2pop[c2] * 1000, 1) if st else None,
             "vehicles": round(cars2(c2) * n) if cars2(c2) else None, "cars_pc": round(cars2(c2), 3) if cars2(c2) else None,
             "industry_share": round(emp["B-E"][i] / emp["TOTAL"][i] * 100, 1), "internet_share": last(web, c2),
-            "air_pax": round(last(air, c2) * share[i]) if last(air, c2) else None,
+            "air_pax": round(last(air, c2) * 1000 * share[i]) if last(air, c2) else None,
             "foreign": round(fr), "foreign_pct": round(fr / n * 100, 1), "births": round(b), "deaths": round(d),
             "nat_growth": round((b - d) / n * 1000, 2), "pop_series": series,
             "growth": round((series[ys[-1]] / series[ys[0]]) ** (1 / (int(ys[-1]) - int(ys[0]))) - 1, 4), "growth_years": [ys[0], ys[-1]],

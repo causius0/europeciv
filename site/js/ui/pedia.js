@@ -172,7 +172,7 @@ export class Pedia {
     }
     const srcs = app.sources.slice().sort((a, b) => (a.publisher + a.title).localeCompare(b.publisher + b.title));
     B.innerHTML = `<h2>Sources — ${app.sources.length} public datasets</h2>
-      <p class="muted">Every dataset downloaded for this map, with publisher, licence and vintage. Files are checksummed (SHA-256) in the site's manifest, data/sources.json.</p>` +
+      <p class="muted">Every dataset this map is built from, with publisher, licence and vintage. Files are checksummed (SHA-256) in the site's manifest, data/sources.json.</p>` +
       (focus ? `<p>Filter: <b>${focus}</b> — <a data-act="all">show all</a></p>` : "") +
       `<div id="src-list">` + srcs.map((s, i) => `
         <div class="src-entry" data-search="${(s.id + " " + s.title + " " + s.publisher).toLowerCase()}">
